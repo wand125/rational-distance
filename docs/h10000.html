@@ -42,6 +42,19 @@
   <p class="l" lang="en">Work in progress, started 12 November 2026. This page is separate from the <a href="paper.html">paper</a>, which covers height 1000; it records the plan and the state of the computation, and will change as it runs.</p>
   <p class="l" lang="ja">2026 年 11 月 12 日に始めた進行中の研究。高さ 1000 までを扱う<a href="paper.ja.html">論文</a>とは別のページで、計画と計算の状況を記録し、進みに合わせて書き換える。</p>
 
+  <h2 class="l" lang="en">What the result rests on</h2>
+  <h2 class="l" lang="ja">この結果の前提</h2>
+  <p class="l" lang="en"><strong>The exclusions in stages 3–5 are a computer proof that rests on the following two points.</strong></p>
+  <p class="l" lang="ja"><strong>段 3〜5 の除外は、次の 2 点を前提にした計算機による証明である。</strong></p>
+  <ol class="l" lang="en">
+    <li><strong>Error bounds for L-values.</strong> That L(E,1) and L′(E,1) are nonzero was shown with the same sums and error bounds as Sage's <code>lseries().at1</code> and <code>deriv_at1</code> (the original formulas of Sage and GJPPS). Our review did not verify these original error formulas themselves. What it checked is whether our implementation reproduces them correctly.</li>
+    <li><strong>Ranks and generators of Mordell–Weil groups.</strong> Except where the rank was fixed by L-values (table below), the rank of each quotient used in a sieve comes from PARI's <code>ellrank</code> (the 2-descent upper bound equals the number of independent points found). Saturation of the generators was checked with PARI's <code>ellsaturation</code> only for primes up to 100. Ranks from mwrank and unbounded saturation (Sage and eclib, a second system) were compared only on a sample of 946 curves. On whether the upper bound of ellrank assumes GRH: the documentation of PARI 2.17.2 and 2.17.4 says that it computes the rank of the 2-Selmer group and related quantities “unconditionally” (the 9,251 sieve circles of stage 3 and the sieve of stage 5 ran on 2.17.2; for the 175 circles of stage 4 and of the product sieve, which ran on 2.15.4, the lower and upper bounds of ellrank for the 201 curves used were recomputed on 2.17.2 and agreed with the original values for all 201 curves). The documentation of 2.15.4 (§3.15.69) says only “computes (exactly) three quantities” and does not mention GRH. Our runs did not use bnfcertify.</li>
+  </ol>
+  <ol class="l" lang="ja">
+    <li><strong>L 値の誤差の式。</strong>L(E,1)・L′(E,1) が 0 でないことは、Sage の <code>lseries().at1</code>・<code>deriv_at1</code> と同じ和と誤差の式（Sage と GJPPS の元の式）で示した。この元の誤差の式そのものは、私たちの査読では検証していない。査読したのは、私たちの実装がその式を正しく写しているかどうかである。</li>
+    <li><strong>Mordell–Weil 群の階数と生成元。</strong>ふるいに使った商の階数は、L 値で決めたもの（下の表）を除き、PARI の <code>ellrank</code>（2 降下の上界と見つけた独立な点の数が一致）による。生成元の飽和は、PARI の <code>ellsaturation</code> で 100 までの素数についてだけ確かめた。mwrank の階数と上限なしの飽和（Sage・eclib の第 2 系）は、標本の 946 曲線でだけ照合した。ellrank の上界が GRH を仮定するかについて：PARI 2.17.2・2.17.4 の説明書は、2-Selmer 群の階数などを「unconditionally」計算すると書く（段 3 のふるいの 9,251 円と段 5 のふるいは 2.17.2 で走った。2.15.4 で走った段 4 と積のふるいの 175 円は、使った 201 曲線の ellrank の上界と下界を 2.17.2 で取り直し、201 曲線すべてで元の値と一致した）。2.15.4 の説明書（§3.15.69）は「computes (exactly) three quantities」とだけ書き、GRH の有無に触れていない。当方の走では bnfcertify は使っていない。</li>
+  </ol>
+
   <h2 class="l" lang="en">Goal</h2>
   <h2 class="l" lang="ja">目標</h2>
   <p class="l" lang="en">Prove that no circle about a vertex with rational radius r of height at most 10000 carries a point with four rational distances. If this succeeds, every distance of such a point has height greater than 10000. There are about 60.8 million such radii, a hundred times as many as at height 1000.</p>
@@ -64,8 +77,9 @@
     <tr><td>0</td><td><span class="l" lang="en">Remove circles with 24 ∤ denominator</span><span class="l" lang="ja">分母が 24 で割り切れない円を外す</span></td><td><span class="l" lang="en">done: 1,265,618 circles remain</span><span class="l" lang="ja">済：1,265,618 個の円が残る</span></td></tr>
     <tr><td>1</td><td><span class="l" lang="en">Descent through a common square class with p-adic tests</span><span class="l" lang="ja">共通の平方類による降下と p 進の判定</span></td><td><span class="l" lang="en">done (13 Nov): 1,163,868 excluded, 101,750 remain</span><span class="l" lang="ja">済（11 月 13 日）：1,163,868 個を除外、101,750 個が残る</span></td></tr>
     <tr><td>2</td><td><span class="l" lang="en">Genus-one quotients of rank 0 (exact); refined 2-descent over Q(i), primes up to 10<sup>6</sup>, pairs and all four factors</span><span class="l" lang="ja">階数 0 の種数 1 の商（正確な判定）、Q(i) の上の細かい 2 降下（素数 10<sup>6</sup> まで、2 因子の組と 4 因子すべて）</span></td><td><span class="l" lang="en">done (14 Nov): 84,413 excluded (59,859 by a rank-0 quotient, 24,554 by the refined descent), 17,337 remain; no point found</span><span class="l" lang="ja">済（11 月 14 日）：84,413 個を除外（階数 0 の商で 59,859 個、細かい降下で 24,554 個）、17,337 個が残る。点は見つからなかった</span></td></tr>
-    <tr><td>3</td><td><span class="l" lang="en">Mordell–Weil sieve, checked by a second system</span><span class="l" lang="ja">Mordell–Weil ふるい（第 2 の系で照合）</span></td><td><span class="l" lang="en">not started</span><span class="l" lang="ja">未着手</span></td></tr>
-    <tr><td>4</td><td><span class="l" lang="en">Circles whose sieve needs hard generators (Heegner points, coverings)</span><span class="l" lang="ja">ふるいに求めにくい生成元が要る円（Heegner 点、被覆）</span></td><td><span class="l" lang="en">not started</span><span class="l" lang="ja">未着手</span></td></tr>
+    <tr><td>3</td><td><span class="l" lang="en">Mordell–Weil sieve; generators searched for on 4-coverings; rank 0 from L(E,1); a product sieve that uses two quotients at once</span><span class="l" lang="ja">Mordell–Weil ふるい。生成元を 4 被覆で探す。L(E,1) による階数 0。2 つの商を同時に使う積のふるい</span></td><td><span class="l" lang="en">done: of 17,337, 13,369 excluded (sieve 9,287, rank-0 quotient 3,807, product sieve 275); 3,968 remain</span><span class="l" lang="ja">済：17,337 個のうち 13,369 個を除外（ふるい 9,287、階数 0 の商 3,807、積のふるい 275）。3,968 個が残る</span></td></tr>
+    <tr><td>4</td><td><span class="l" lang="en">Points on quartics with no known point, searched for on 4-coverings; then the sieve with the pairs found. Also the sieve on a quotient whose rank 1 was fixed by L′(E,1)</span><span class="l" lang="ja">点が見つからない四次式の点を 4 被覆で探し、見つかった組でふるう。L′(E,1) で階数 1 と決めた商でもふるう</span></td><td><span class="l" lang="en">done: 150 excluded (149 by pair 3, 1 by pairs 1 and 2 with rank 1 from L′(E,1)); 3,818 remain</span><span class="l" lang="ja">済：150 個を除外（組 3 で 149、L′(E,1) で階数 1 とした組 1・2 で 1）、3,818 個が残る</span></td></tr>
+    <tr><td>5</td><td><span class="l" lang="en">Mordell–Weil sieve on the elliptic curve E<sub>G</sub> given by the diagonal symmetry of the square (below)</span><span class="l" lang="ja">正方形の対角線の対称から得る楕円曲線 E<sub>G</sub> の上の Mordell–Weil ふるい（下）</span></td><td><span class="l" lang="en">done: 1,590 excluded; 2,228 remain (2.2% of 101,750)</span><span class="l" lang="ja">済：1,590 個を除外、2,228 個が残る（101,750 個の 2.2%）</span></td></tr>
   </tbody>
 </table>
 </div>
@@ -101,6 +115,45 @@
     <li>既存の判定の実装の書き直し：決めた照合用の集合で判定を比べる。集合は、帰着の後に段 2 へ進む高さ 1000 以下の 1,040 個の円と、いくつかの頂点まで有理数の距離にある実在の点を持つ円（正の対照で、空と判定してはならない）である。全部では高すぎるときは無作為の標本を使う。</li>
     <li>段 1 は安い（高さ 1000 全体で 1 時間未満）ので、段 1 の変更は高さ 1000 の全範囲で照合する。</li>
   </ul>
+
+  <h2 class="l" lang="en">Stage 5: the quotient by the diagonal symmetry</h2>
+  <h2 class="l" lang="ja">段 5：対角線の対称による商</h2>
+  <p class="l" lang="en">Write the point on the circle as P = r(1 − t², 2t)/(1 + t²), and let f = [1 + t², N<sub>2</sub>, N<sub>3</sub>, N<sub>4</sub>] be the four factors whose pairwise products f<sub>1</sub>f<sub>j</sub> (j = 2, 3, 4) must be squares (<code>circles.gp</code>). The reflection in the diagonal of the square acts as t ↦ (1 − t)/(1 + t). With u = (1 + t²)/(1 + t), A = r² + 2r + 2 and q(u) = (r + 1)²(r² + 1)u² − 4r(r + 1)²u + 8r², one has the identity</p>
+  <p class="l" lang="ja">円の上の点を P = r(1 − t², 2t)/(1 + t²) と書き、積 f<sub>1</sub>f<sub>j</sub>（j = 2, 3, 4）が平方になるべき 4 つの因子を f = [1 + t², N<sub>2</sub>, N<sub>3</sub>, N<sub>4</sub>] とする（<code>circles.gp</code>）。正方形の対角線についての折り返しは t ↦ (1 − t)/(1 + t) と働く。u = (1 + t²)/(1 + t)、A = r² + 2r + 2、q(u) = (r + 1)²(r² + 1)u² − 4r(r + 1)²u + 8r² とおくと、次の恒等式が成り立つ。</p>
+  <p class="formula">f<sub>1</sub> f<sub>2</sub> f<sub>3</sub> f<sub>4</sub> = (1 + t)<sup>4</sup> · u (A u − 4r) q(u).</p>
+  <p class="l" lang="en">A four-distance point makes f<sub>1</sub>f<sub>2</sub>f<sub>3</sub>f<sub>4</sub> a square, so it gives a rational point of the elliptic curve E<sub>G</sub> : W² = u(Au − 4r)q(u). Its Mordell–Weil group can be used for the sieve even when the quotients of pairs 1–3 have no known generator.</p>
+  <p class="l" lang="ja">4 距離点では f<sub>1</sub>f<sub>2</sub>f<sub>3</sub>f<sub>4</sub> が平方になるので、楕円曲線 E<sub>G</sub> : W² = u(Au − 4r)q(u) の有理点が得られる。組 1〜3 の商に生成元が見つからない円でも、この Mordell–Weil 群でふるいにかけられる。</p>
+  <p class="l" lang="en">For each of the 3,818 circles left after stage 4, PARI's ellrank was run on E<sub>G</sub>. On 1,666 circles the upper bound equals the number of independent points found (rank 1: 1,151; 2: 374; 3: 122; 4: 19). The generators were saturated at the primes up to 100. The sieve takes the classes of E<sub>G</sub>(Q) modulo the primes up to 20,000, maps each class to u, solves t² − ut + (1 − u) = 0 for t modulo the prime, and keeps the class only if some root passes the three tests f<sub>1</sub>f<sub>j</sub> square or 0.</p>
+  <p class="l" lang="ja">段 4 の後に残った 3,818 円それぞれで、E<sub>G</sub> に PARI の ellrank をかけた。1,666 円で、上界と見つけた独立な点の数が一致した（階数 1：1,151、2：374、3：122、4：19）。生成元は 100 までの素数で飽和させた。ふるいは、E<sub>G</sub>(Q) の 20,000 までの素数を法とする類を u に移し、t² − ut + (1 − u) = 0 をその素数を法として解く。どの根も 3 つの判定（f<sub>1</sub>f<sub>j</sub> が平方か 0）を通らない類は消える。</p>
+  <p class="l" lang="en">Of these 1,666 circles, 1,590 were excluded (rank 1: 1,151; 2: 370; 3: 64; 4: 5). For every sieved circle, two controls were run, in which the tests are replaced by a condition that a known point of E<sub>G</sub> satisfies; no control was excluded. For small combinations of the generators and torsion, the exact value of u reduced modulo each prime was compared with the verdict of its class (about 98 million comparisons), with no mismatch. Four sieved circles were not closed (too many survivors for 1, the 3,600-second limit for 3), and 72 circles of rank 3 or 4 were not sieved (one of rank 4 was tried and left too many survivors). The tools, the ranks and the generators are in <code>circles/h10000/stage5/</code>.</p>
+  <p class="l" lang="ja">この 1,666 円のうち 1,590 円を除外した（階数 1：1,151、2：370、3：64、4：5）。ふるった円それぞれで、判定を E<sub>G</sub> の既知の点が満たす条件に置き換えた対照を 2 つ走らせ、消えた対照はなかった。生成元と torsion の小さな組み合わせについて、正確な u を各素数で約した値と、その類の判定を突き合わせた（約 9,800 万回）。食い違いはなかった。ふるった円のうち 4 円は閉じず（生き残りが多すぎる 1、3,600 秒の上限 3）、階数 3・4 の 72 円はふるっていない（階数 4 の 1 円は試したが生き残りが多すぎた）。道具・階数・生成元は <code>circles/h10000/stage5/</code> にある。</p>
+
+  <h2 class="l" lang="en">Ranks fixed by L-values (4,101 circles)</h2>
+  <h2 class="l" lang="ja">L 値と階数の確かめ方（4,101 円）</h2>
+  <p class="l" lang="en">Of the excluded circles, 4,101 (4,100 in stage 3 and 1 in stage 4) have the ranks of their elliptic-curve quotients fixed by L-values.</p>
+  <p class="l" lang="ja">除外した円のうち 4,101 円（段 3 の 4,100 円と段 4 の 1 円）は、商の楕円曲線の階数を L 値で決めている。</p>
+</section>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span class="l" lang="en">Circles</span><span class="l" lang="ja">円の数</span></th><th><span class="l" lang="en">How the rank was fixed</span><span class="l" lang="ja">確かめ方</span></th></tr></thead>
+  <tbody>
+    <tr><td>3,807</td><td><span class="l" lang="en">Quotients of rank 0. L(E,1) ≠ 0 was shown with an error bound, and the rank is 0 by Kolyvagin's theorem</span><span class="l" lang="ja">階数 0 の商。L(E,1) ≠ 0 を誤差の上限つきで示し、Kolyvagin の定理で階数 0 とした</span></td></tr>
+    <tr><td>294</td><td><span class="l" lang="en">Quotients used in a sieve (1 generator: 18 circles of the stage-3 sieve, 275 circles of the product sieve (both quotients), and 5927/6504 in stage 4). From root number −1 and L′(E,1) ≠ 0, the rank is 1 by the theorem of Gross–Zagier–Kolyvagin</span><span class="l" lang="ja">ふるいに使った商（生成元 1 点。段 3 のふるいの 18 円、積のふるいの 275 円（2 つの商とも）、段 4 の 5927/6504）。根の数 −1 と L′(E,1) ≠ 0 から、Gross–Zagier–Kolyvagin の定理で階数 1 とした</span></td></tr>
+  </tbody>
+</table>
+</div>
+<section class="prose">
+  <ul class="l" lang="en"><li>“Nonzero” means |v| &gt; 2·err for the computed value v and the error bound err.</li><li>The number of terms is 4√N + 10. Curves of large conductor were computed with a lower-memory implementation (the same sums and error bounds, reviewed).</li></ul>
+  <ul class="l" lang="ja"><li>「0 でない」の判定は、計算値 v と誤差の上限 err について |v| &gt; 2·err とした。</li><li>項の数は 4√N + 10。導手の大きい曲線は、メモリを抑えた実装（同じ和と誤差の式、査読済み）で計算した。</li></ul>
+
+  <h2 class="l" lang="en">Circles that are not closed</h2>
+  <h2 class="l" lang="ja">閉じない円</h2>
+  <p class="l" lang="en">Of the circles of height at most 10000, 2,228 were not closed with the present tools. The list is in <code>circles/h10000/open_circles.txt</code>. For these circles we can say neither that they carry a four-distance point nor that they do not.</p>
+  <p class="l" lang="ja">高さ 10000 以下の円のうち、2,228 個は今の道具では閉じなかった。一覧は <code>circles/h10000/open_circles.txt</code> にある。これらの円に 4 距離点があるとは言えないし、ないとも言えない。</p>
+  <p class="l" lang="en">For most of the open circles, the quotients of two pairs have rank 1, but a point search on 4-coverings does not find generators of these quotients (the heights estimated from the BSD formula are 110 to 450). No rational point is found on the quartics of the remaining pairs either. On E<sub>G</sub>, 2,152 of them have fewer independent points than the upper bound of ellrank. A generator, or a rational point on such a quartic, would let the sieve be applied.</p>
+  <p class="l" lang="ja">閉じない円の大半では、2 つの組の商が階数 1 になる。ところが、4 被覆の点探索でもこれらの商の生成元が見つからない（BSD の公式から見積もった高さは 110〜450）。残りの組の四次式にも有理点が見つからない。E<sub>G</sub> でも、2,152 円は見つけた独立な点が ellrank の上界より少ない。生成元か、四次式の有理点が得られれば、ふるいにかけられる。</p>
+  <p class="l" lang="en">Except for 4,101 circles whose ranks were fixed by L-values, the ranks of the quotients used for exclusion come from PARI's ellrank (caveat 2 at the top).</p>
+  <p class="l" lang="ja">除外に使った商の階数は、L 値で決めた 4,101 円を除き、PARI の ellrank による（冒頭の但し書き②）。</p>
 </section>
 
 <p class="footer">wand125 · <span class="l" lang="en">Draft, November 2026. Code under the MIT License.</span><span class="l" lang="ja">2026 年 11 月の草稿。コードは MIT ライセンス。</span></p>
