@@ -4,19 +4,18 @@
 # Stage 2: genus-one quotients of rank 0, refined 2-descent over Q(i); 17,337 remain.
 # Stage 3: Mordell-Weil sieve, rank 0 from L(E,1), product sieve; 3,968 remain.
 # Stage 4: points on quartics searched for on 4-coverings, then the sieve; one more circle sieved after its rank 1 was fixed by L'(E,1); 3,818 remain.
-# Stage 5: Mordell-Weil sieve on the quotient E_G of the diagonal symmetry (docs/h10000.html); 2,228 remain.
+# Stage 5: Mordell-Weil sieve on the quotient E_G of the diagonal symmetry, then on the 2-descent coset of E_G (docs/h10000.html); 2,166 remain.
 # The ranks used in stages 3-5 rest on the two caveats in docs/h10000.html.
-# Columns: r  type  eg  [lo,hi]  points.  2,228 lines.
-#   type (pairs 1-3): rank1-nogen 1,872, rank2+ 353, rank3-gens 3.
+# Columns: r  type  eg  [lo,hi]  points.  2,166 lines.
+#   type (pairs 1-3): rank1-nogen 1,821, rank2+ 342, rank3-gens 3.
 #     rank1-nogen: pairs 1 and 2 have rank 1, but no generator was found.
 #     rank2+: the root number of pairs 1 and 2 is +1 (rank 2 or more).
 #     rank3-gens: the quotient usable for the sieve has rank 3; only 2 generators were found, or the sieve with 3 left too many survivors.
-#   eg (stage 5): eg-fewpts 2,152, eg-rank3+ 72, eg-sieve-open 4.
+#   eg (stage 5): eg-fewpts 2,152, eg-coset-open 14.
 #     eg-fewpts: fewer independent points on E_G than the ellrank upper bound; not sieved.
-#     eg-rank3+: rank of E_G is 3 or 4 (points = upper bound); not sieved yet (one rank-4 circle was tried and left too many survivors).
-#     eg-sieve-open: sieved on E_G; too many survivors (1) or the 3600-second limit (3).
+#     eg-coset-open: E_G has rank 3 or 4 (points = upper bound); sieved on the coset, but the candidate lists exceeded the cap.
 #   [lo,hi]: lower and upper bounds of ellrank for E_G; points: independent points found on E_G.
-# sha256 of the data lines (the lines not starting with #): 2c99429ace3c5527f5ff40f1a166c79641e3277bcd4603dd0c807b6464225c41
+# sha256 of the data lines (the lines not starting with #): 4bdefa2d6e610dcc5288449fa693be38fa3dd2a526b4442e6b0299872d00a6a1
 #
 # open_circles.txt：高さ 10000 以下の円のうち、段 0〜5 で閉じなかったもの（wand125/rational-distance）。
 # 段 0：半径の分母が 24 で割り切れない円を外す。1,265,618 個が残る。
@@ -24,19 +23,18 @@
 # 段 2：階数 0 の種数 1 の商、Q(i) の上の細かい 2 降下。17,337 個が残る。
 # 段 3：Mordell–Weil ふるい、L(E,1) による階数 0、積のふるい。3,968 個が残る。
 # 段 4：四次式の点を 4 被覆で探し、ふるう。L′(E,1) で階数 1 と決めた 1 円もふるう。3,818 個が残る。
-# 段 5：対角線の対称から得る商 E_G の上の Mordell–Weil ふるい（docs/h10000.html）。2,228 個が残る。
+# 段 5：対角線の対称から得る商 E_G の上の Mordell–Weil ふるい、続いて E_G の 2 降下の剰余類の上のふるい（docs/h10000.html）。2,166 個が残る。
 # 段 3〜5 で使った階数は、docs/h10000.html の 2 つの但し書きを前提にする。
-# 列：r  型  eg  [lo,hi]  点数。2,228 行。
-#   型（組 1〜3）：rank1-nogen 1,872、rank2+ 353、rank3-gens 3。
+# 列：r  型  eg  [lo,hi]  点数。2,166 行。
+#   型（組 1〜3）：rank1-nogen 1,821、rank2+ 342、rank3-gens 3。
 #     rank1-nogen：組 1・2 は階数 1 だが、生成元が求まらない。
 #     rank2+：組 1・2 の根の数が +1（階数 2 以上）。
 #     rank3-gens：ふるいに使える商の階数が 3 で、生成元が 2 点までしか見つからないか、3 点でもふるいの生き残りが多すぎる。
-#   eg（段 5）：eg-fewpts 2,152、eg-rank3+ 72、eg-sieve-open 4。
+#   eg（段 5）：eg-fewpts 2,152、eg-coset-open 14。
 #     eg-fewpts：E_G の独立な点が ellrank の上界より少なく、ふるっていない。
-#     eg-rank3+：E_G の階数が 3 か 4（点数 = 上界）。まだふるっていない（階数 4 の 1 円は試したが生き残りが多すぎた）。
-#     eg-sieve-open：E_G でふるったが、生き残りが多すぎる（1）か 3600 秒の上限（3）。
+#     eg-coset-open：E_G の階数が 3 か 4（点数 = 上界）。剰余類の上でふるったが、候補の一覧が上限を超えた。
 #   [lo,hi]：E_G の ellrank の下界と上界。点数：E_G で見つけた独立な点の数。
-# データ行（# で始まらない行）の sha256：2c99429ace3c5527f5ff40f1a166c79641e3277bcd4603dd0c807b6464225c41
+# データ行（# で始まらない行）の sha256：4bdefa2d6e610dcc5288449fa693be38fa3dd2a526b4442e6b0299872d00a6a1
 1/3000 rank1-nogen eg-fewpts [3,3] 2
 1/5640 rank1-nogen eg-fewpts [2,2] 1
 1/5880 rank1-nogen eg-fewpts [2,2] 1
@@ -47,10 +45,9 @@
 103/3240 rank1-nogen eg-fewpts [1,3] 1
 103/4560 rank1-nogen eg-fewpts [2,2] 1
 103/5400 rank1-nogen eg-fewpts [2,2] 1
-1031/3240 rank1-nogen eg-rank3+ [3,3] 3
 1031/4200 rank1-nogen eg-fewpts [2,2] 1
 1031/8400 rank1-nogen eg-fewpts [2,2] 1
-1033/7680 rank1-nogen eg-rank3+ [3,3] 3
+1033/7680 rank1-nogen eg-coset-open [3,3] 3
 1039/8160 rank2+ eg-fewpts [2,2] 1
 1049/8448 rank2+ eg-fewpts [3,3] 2
 1057/6240 rank1-nogen eg-fewpts [2,2] 1
@@ -71,7 +68,6 @@
 1093/9240 rank2+ eg-fewpts [2,2] 1
 1097/8256 rank2+ eg-fewpts [2,2] 1
 1105/9888 rank1-nogen eg-fewpts [1,3] 1
-1127/3960 rank1-nogen eg-rank3+ [3,3] 3
 1129/6480 rank1-nogen eg-fewpts [1,3] 1
 113/7080 rank2+ eg-fewpts [2,2] 1
 113/9576 rank1-nogen eg-fewpts [2,2] 1
@@ -100,7 +96,6 @@
 1231/312 rank1-nogen eg-fewpts [2,2] 1
 1231/3360 rank1-nogen eg-fewpts [2,2] 1
 1231/4560 rank1-nogen eg-fewpts [2,2] 1
-1231/7080 rank1-nogen eg-rank3+ [3,3] 3
 1231/9600 rank1-nogen eg-fewpts [2,2] 1
 125/7728 rank1-nogen eg-fewpts [2,2] 1
 125/7824 rank1-nogen eg-fewpts [2,2] 1
@@ -155,7 +150,6 @@
 1511/8280 rank2+ eg-fewpts [1,3] 1
 1511/8640 rank1-nogen eg-fewpts [2,2] 1
 1543/4200 rank1-nogen eg-fewpts [1,3] 1
-1543/4440 rank1-nogen eg-rank3+ [3,3] 3
 155/3384 rank1-nogen eg-fewpts [2,2] 1
 155/5352 rank1-nogen eg-fewpts [2,2] 1
 155/9168 rank1-nogen eg-fewpts [2,2] 1
@@ -187,7 +181,7 @@
 1685/8904 rank1-nogen eg-fewpts [2,2] 1
 169/6312 rank1-nogen eg-fewpts [2,2] 1
 169/8040 rank1-nogen eg-fewpts [2,2] 1
-1697/6144 rank1-nogen eg-rank3+ [3,3] 3
+1697/6144 rank1-nogen eg-coset-open [3,3] 3
 1715/8496 rank1-nogen eg-fewpts [2,2] 1
 1721/8592 rank1-nogen eg-fewpts [2,2] 1
 1721/8760 rank2+ eg-fewpts [2,2] 1
@@ -246,7 +240,6 @@
 2015/9768 rank1-nogen eg-fewpts [1,3] 1
 2017/120 rank1-nogen eg-fewpts [2,4] 1
 2027/5280 rank1-nogen eg-fewpts [2,2] 1
-2039/4200 rank2+ eg-rank3+ [3,3] 3
 2045/9744 rank1-nogen eg-fewpts [2,2] 1
 205/4992 rank1-nogen eg-fewpts [2,2] 1
 2063/7824 rank1-nogen eg-fewpts [2,2] 1
@@ -255,10 +248,9 @@
 2087/3960 rank1-nogen eg-fewpts [1,3] 1
 2087/5520 rank1-nogen eg-fewpts [2,2] 1
 2089/7920 rank1-nogen eg-fewpts [2,2] 1
-2099/7752 rank1-nogen eg-rank3+ [3,3] 3
 2105/6336 rank1-nogen eg-fewpts [1,3] 0
 2111/3600 rank1-nogen eg-fewpts [2,2] 1
-2111/5760 rank1-nogen eg-rank3+ [4,4] 4
+2111/5760 rank1-nogen eg-coset-open [4,4] 4
 2111/6000 rank1-nogen eg-fewpts [2,2] 1
 2111/6240 rank1-nogen eg-fewpts [1,3] 1
 2111/7728 rank1-nogen eg-fewpts [2,2] 1
@@ -285,8 +277,7 @@
 2225/5688 rank1-nogen eg-fewpts [1,3] 1
 2239/8760 rank1-nogen eg-fewpts [2,2] 1
 2243/5040 rank1-nogen eg-fewpts [2,2] 1
-2243/5280 rank1-nogen eg-rank3+ [3,3] 3
-2243/8640 rank1-nogen eg-rank3+ [4,4] 4
+2243/8640 rank1-nogen eg-coset-open [4,4] 4
 2251/5160 rank1-nogen eg-fewpts [2,2] 1
 2251/7560 rank1-nogen eg-fewpts [2,2] 1
 2263/9024 rank1-nogen eg-fewpts [2,2] 1
@@ -297,7 +288,6 @@
 2275/6696 rank2+ eg-fewpts [2,2] 1
 2281/5160 rank1-nogen eg-fewpts [3,3] 2
 2285/7344 rank1-nogen eg-fewpts [1,3] 1
-2287/2280 rank1-nogen eg-rank3+ [3,3] 3
 2287/6120 rank1-nogen eg-fewpts [2,2] 1
 2297/144 rank1-nogen eg-fewpts [3,3] 2
 2297/8040 rank2+ eg-fewpts [2,2] 1
@@ -308,7 +298,6 @@
 2311/9000 rank1-nogen eg-fewpts [2,2] 1
 2315/9552 rank1-nogen eg-fewpts [2,2] 1
 2323/9840 rank1-nogen eg-fewpts [2,2] 1
-233/6480 rank1-nogen eg-rank3+ [3,3] 3
 2339/8640 rank1-nogen eg-fewpts [0,2] 0
 2347/4560 rank1-nogen eg-fewpts [2,2] 1
 235/3096 rank1-nogen eg-fewpts [2,2] 1
@@ -346,7 +335,6 @@
 25/4776 rank1-nogen eg-fewpts [2,2] 1
 25/6312 rank1-nogen eg-fewpts [2,2] 1
 25/9888 rank1-nogen eg-fewpts [1,3] 1
-2503/2160 rank1-nogen eg-rank3+ [3,3] 3
 2503/5256 rank1-nogen eg-fewpts [2,2] 1
 2503/9720 rank1-nogen eg-fewpts [2,4] 2
 2513/6624 rank2+ eg-fewpts [2,2] 1
@@ -357,7 +345,7 @@
 2545/8832 rank1-nogen eg-fewpts [2,2] 1
 2545/9096 rank1-nogen eg-fewpts [1,3] 1
 2545/9888 rank1-nogen eg-fewpts [2,4] 1
-2551/4152 rank1-nogen eg-rank3+ [3,3] 3
+2551/4152 rank1-nogen eg-coset-open [3,3] 3
 2551/5880 rank1-nogen eg-fewpts [1,3] 1
 2567/4584 rank1-nogen eg-fewpts [2,2] 1
 2569/5760 rank1-nogen eg-fewpts [1,3] 1
@@ -385,7 +373,6 @@
 2689/8280 rank1-nogen eg-fewpts [1,3] 1
 2705/8616 rank1-nogen eg-fewpts [2,2] 1
 2705/8928 rank1-nogen eg-fewpts [1,3] 1
-271/3240 rank1-nogen eg-rank3+ [3,3] 3
 2711/7920 rank1-nogen eg-fewpts [2,4] 2
 2713/3840 rank1-nogen eg-fewpts [1,3] 1
 2713/8040 rank1-nogen eg-fewpts [2,2] 1
@@ -406,7 +393,6 @@
 2791/2160 rank1-nogen eg-fewpts [2,2] 1
 2791/5400 rank1-nogen eg-fewpts [2,2] 1
 2803/5760 rank1-nogen eg-fewpts [2,2] 1
-2809/4560 rank1-nogen eg-rank3+ [3,3] 3
 2809/6480 rank1-nogen eg-fewpts [1,3] 1
 281/6840 rank1-nogen eg-fewpts [2,2] 1
 281/9720 rank1-nogen eg-fewpts [3,3] 2
@@ -447,7 +433,6 @@
 3019/8280 rank1-nogen eg-fewpts [2,2] 1
 3023/2760 rank1-nogen eg-fewpts [2,2] 1
 3023/4896 rank1-nogen eg-fewpts [2,2] 1
-3023/6720 rank1-nogen eg-rank3+ [3,3] 3
 3023/9240 rank1-nogen eg-fewpts [2,2] 1
 3031/7920 rank1-nogen eg-fewpts [2,2] 1
 3037/7824 rank1-nogen eg-fewpts [2,2] 1
@@ -461,7 +446,6 @@
 3073/1920 rank1-nogen eg-fewpts [2,2] 1
 3073/360 rank1-nogen eg-fewpts [2,2] 1
 3079/6360 rank1-nogen eg-fewpts [1,3] 1
-3089/9072 rank2+ eg-rank3+ [3,3] 3
 3107/9936 rank1-nogen eg-fewpts [2,2] 1
 311/5040 rank1-nogen eg-fewpts [2,2] 1
 311/9960 rank1-nogen eg-fewpts [1,3] 1
@@ -487,7 +471,6 @@
 3191/9960 rank2+ eg-fewpts [2,2] 1
 3193/5040 rank1-nogen eg-fewpts [2,2] 1
 3193/5664 rank2+ eg-fewpts [2,2] 1
-3199/360 rank1-nogen eg-sieve-open [2,2] 2
 3199/5352 rank2+ eg-fewpts [2,2] 1
 3199/6960 rank1-nogen eg-fewpts [1,3] 0
 3199/7440 rank2+ eg-fewpts [2,2] 1
@@ -517,7 +500,6 @@
 3301/5880 rank2+ eg-fewpts [3,3] 2
 3305/6912 rank1-nogen eg-fewpts [2,2] 1
 3305/9624 rank1-nogen eg-fewpts [2,2] 1
-3313/1920 rank1-nogen eg-rank3+ [3,3] 3
 3319/1320 rank1-nogen eg-fewpts [2,2] 1
 3319/6312 rank1-nogen eg-fewpts [2,2] 1
 3331/600 rank1-nogen eg-fewpts [2,2] 1
@@ -529,7 +511,6 @@
 3361/7440 rank1-nogen eg-fewpts [1,3] 0
 3371/6480 rank1-nogen eg-fewpts [2,2] 1
 3371/840 rank1-nogen eg-fewpts [2,2] 1
-3371/9120 rank1-nogen eg-rank3+ [3,3] 3
 3371/9240 rank1-nogen eg-fewpts [2,2] 1
 3371/9792 rank1-nogen eg-fewpts [2,2] 1
 3383/7440 rank1-nogen eg-fewpts [2,2] 1
@@ -588,7 +569,6 @@
 3631/2640 rank1-nogen eg-fewpts [2,2] 1
 3631/7680 rank1-nogen eg-fewpts [2,4] 2
 3631/7920 rank1-nogen eg-fewpts [2,2] 1
-3635/5688 rank1-nogen eg-rank3+ [3,3] 3
 3635/7368 rank1-nogen eg-fewpts [1,3] 1
 3635/9288 rank1-nogen eg-fewpts [2,2] 1
 3643/1464 rank1-nogen eg-fewpts [2,2] 1
@@ -603,7 +583,7 @@
 3677/1296 rank1-nogen eg-fewpts [2,2] 1
 3697/8160 rank2+ eg-fewpts [2,2] 1
 3713/5976 rank1-nogen eg-fewpts [1,3] 0
-3713/6624 rank1-nogen eg-rank3+ [4,4] 4
+3713/6624 rank1-nogen eg-coset-open [4,4] 4
 3715/1512 rank1-nogen eg-fewpts [2,2] 1
 3739/9600 rank1-nogen eg-fewpts [2,2] 1
 3755/384 rank1-nogen eg-fewpts [1,3] 0
@@ -619,7 +599,6 @@
 3775/7128 rank2+ eg-fewpts [1,3] 1
 3775/9984 rank1-nogen eg-fewpts [2,2] 1
 3785/5256 rank1-nogen eg-fewpts [2,2] 1
-3791/8880 rank2+ eg-rank3+ [4,4] 4
 3793/8040 rank1-nogen eg-fewpts [3,3] 2
 3797/5880 rank2+ eg-fewpts [2,2] 1
 3815/1968 rank1-nogen eg-fewpts [2,4] 2
@@ -664,7 +643,6 @@
 395/9408 rank1-nogen eg-fewpts [2,2] 1
 3967/360 rank1-nogen eg-fewpts [2,2] 1
 3967/4320 rank1-nogen eg-fewpts [2,4] 2
-3967/5184 rank2+ eg-rank3+ [3,3] 3
 3967/8016 rank1-nogen eg-fewpts [2,2] 1
 3985/9648 rank1-nogen eg-fewpts [2,2] 1
 4001/8040 rank1-nogen eg-fewpts [2,2] 1
@@ -789,7 +767,6 @@
 4441/5880 rank2+ eg-fewpts [1,3] 1
 4445/1056 rank1-nogen eg-fewpts [2,2] 1
 4447/2160 rank1-nogen eg-fewpts [2,2] 1
-4447/3456 rank1-nogen eg-rank3+ [3,3] 3
 4447/5544 rank1-nogen eg-fewpts [1,3] 1
 4447/8040 rank1-nogen eg-fewpts [1,3] 1
 4447/9240 rank1-nogen eg-fewpts [2,2] 1
@@ -814,8 +791,7 @@
 4567/8400 rank1-nogen eg-fewpts [2,2] 1
 4567/9840 rank2+ eg-fewpts [2,2] 1
 457/3336 rank1-nogen eg-fewpts [2,2] 1
-4583/1080 rank1-nogen eg-rank3+ [3,3] 3
-4583/1560 rank2+ eg-rank3+ [3,3] 3
+4583/1080 rank1-nogen eg-coset-open [3,3] 3
 4591/6720 rank1-nogen eg-fewpts [2,2] 1
 4591/9000 rank1-nogen eg-fewpts [2,2] 1
 4591/9480 rank1-nogen eg-fewpts [2,2] 1
@@ -833,7 +809,6 @@
 4649/1200 rank2+ eg-fewpts [2,2] 1
 4649/7152 rank2+ eg-fewpts [1,3] 1
 4649/9600 rank2+ eg-fewpts [2,2] 1
-4657/5640 rank1-nogen eg-rank3+ [4,4] 4
 4673/6504 rank1-nogen eg-fewpts [2,2] 1
 4679/6480 rank1-nogen eg-fewpts [2,2] 1
 4681/3960 rank2+ eg-fewpts [2,4] 2
@@ -866,14 +841,12 @@
 4775/312 rank2+ eg-fewpts [2,2] 1
 4775/5064 rank1-nogen eg-fewpts [2,2] 1
 4775/6024 rank1-nogen eg-fewpts [2,2] 1
-4783/7560 rank1-nogen eg-rank3+ [3,3] 3
 4783/9120 rank1-nogen eg-fewpts [1,3] 1
 4787/8400 rank1-nogen eg-fewpts [3,3] 2
 4787/9600 rank1-nogen eg-fewpts [2,2] 1
 479/4992 rank1-nogen eg-fewpts [2,2] 1
 479/9720 rank1-nogen eg-fewpts [2,2] 1
 4793/6480 rank1-nogen eg-fewpts [2,2] 1
-4799/2760 rank1-nogen eg-rank3+ [3,3] 3
 4799/5760 rank1-nogen eg-fewpts [1,3] 1
 4799/6720 rank2+ eg-fewpts [2,2] 1
 4801/3048 rank2+ eg-fewpts [2,2] 1
@@ -894,7 +867,6 @@
 4885/9984 rank1-nogen eg-fewpts [2,2] 1
 4889/7080 rank1-nogen eg-fewpts [1,3] 1
 4889/7920 rank1-nogen eg-fewpts [2,2] 1
-4889/8160 rank1-nogen eg-rank3+ [3,3] 3
 4889/8928 rank1-nogen eg-fewpts [2,2] 1
 49/9000 rank1-nogen eg-fewpts [2,2] 1
 4903/3360 rank1-nogen eg-fewpts [2,2] 1
@@ -948,7 +920,7 @@
 5087/5760 rank1-nogen eg-fewpts [2,4] 2
 5087/6240 rank1-nogen eg-fewpts [3,3] 2
 5089/4560 rank1-nogen eg-fewpts [3,3] 2
-5089/7200 rank1-nogen eg-rank3+ [4,4] 4
+5089/7200 rank1-nogen eg-coset-open [4,4] 4
 5099/840 rank1-nogen eg-fewpts [2,2] 1
 5105/2424 rank2+ eg-fewpts [3,3] 2
 5105/7464 rank1-nogen eg-fewpts [2,2] 1
@@ -967,7 +939,6 @@
 5167/9816 rank1-nogen eg-fewpts [2,2] 1
 5171/960 rank1-nogen eg-fewpts [2,2] 1
 5171/9960 rank1-nogen eg-fewpts [2,2] 1
-5177/6000 rank1-nogen eg-sieve-open [2,2] 2
 5177/720 rank1-nogen eg-fewpts [2,2] 1
 5189/672 rank1-nogen eg-fewpts [2,2] 1
 5195/2352 rank1-nogen eg-fewpts [2,2] 1
@@ -1032,7 +1003,6 @@
 5431/8640 rank1-nogen eg-fewpts [2,2] 1
 5435/504 rank1-nogen eg-fewpts [2,2] 1
 5437/8640 rank1-nogen eg-fewpts [1,3] 1
-5441/1080 rank1-nogen eg-rank3+ [3,3] 3
 5443/936 rank1-nogen eg-fewpts [2,2] 1
 5465/4104 rank1-nogen eg-fewpts [2,2] 1
 5465/8856 rank1-nogen eg-fewpts [2,2] 1
@@ -1113,7 +1083,7 @@
 5761/8160 rank2+ eg-fewpts [2,2] 1
 5767/5784 rank2+ eg-fewpts [1,3] 1
 5767/8184 rank2+ eg-fewpts [1,3] 1
-5767/8784 rank1-nogen eg-rank3+ [4,4] 4
+5767/8784 rank1-nogen eg-coset-open [4,4] 4
 5777/2520 rank1-nogen eg-fewpts [2,4] 2
 5785/9408 rank1-nogen eg-fewpts [1,3] 1
 5791/7920 rank1-nogen eg-fewpts [2,2] 1
@@ -1161,7 +1131,6 @@
 5987/9240 rank1-nogen eg-fewpts [2,2] 1
 599/6048 rank1-nogen eg-fewpts [2,2] 1
 599/6360 rank1-nogen eg-fewpts [2,2] 1
-5999/1200 rank1-nogen eg-rank3+ [4,4] 4
 6005/312 rank1-nogen eg-fewpts [2,2] 1
 6007/2064 rank1-nogen eg-fewpts [2,2] 1
 6007/360 rank1-nogen eg-fewpts [2,2] 1
@@ -1176,7 +1145,6 @@
 6047/7080 rank1-nogen eg-fewpts [2,2] 1
 6047/9240 rank2+ eg-fewpts [2,2] 1
 6049/2280 rank1-nogen eg-fewpts [2,2] 1
-6067/3816 rank1-nogen eg-rank3+ [4,4] 4
 6067/9600 rank1-nogen eg-fewpts [2,2] 1
 607/3360 rank1-nogen eg-fewpts [2,2] 1
 6079/2760 rank1-nogen eg-fewpts [0,4] 0
@@ -1184,7 +1152,7 @@
 6079/9360 rank1-nogen eg-fewpts [2,2] 1
 6079/9408 rank1-nogen eg-fewpts [2,2] 1
 6079/9600 rank2+ eg-fewpts [2,2] 1
-6089/2160 rank1-nogen eg-rank3+ [4,4] 4
+6089/2160 rank1-nogen eg-coset-open [4,4] 4
 6091/3840 rank1-nogen eg-fewpts [2,2] 1
 6091/9768 rank1-nogen eg-fewpts [2,2] 1
 6101/2400 rank2+ eg-fewpts [3,3] 2
@@ -1200,7 +1168,6 @@
 6145/696 rank1-nogen eg-fewpts [2,2] 1
 6145/7776 rank1-nogen eg-fewpts [1,3] 1
 6151/2952 rank2+ eg-fewpts [1,3] 1
-6151/5400 rank1-nogen eg-rank3+ [3,3] 3
 6155/3696 rank1-nogen eg-fewpts [2,2] 1
 6169/2040 rank2+ eg-fewpts [2,2] 1
 6169/7080 rank1-nogen eg-fewpts [2,2] 1
@@ -1225,7 +1192,7 @@
 623/1920 rank2+ eg-fewpts [2,2] 1
 6233/1416 rank2+ eg-fewpts [2,2] 1
 6233/6984 rank1-nogen eg-fewpts [2,2] 1
-6233/960 rank1-nogen eg-rank3+ [4,4] 4
+6233/960 rank1-nogen eg-coset-open [4,4] 4
 6239/1440 rank1-nogen eg-fewpts [2,2] 1
 6239/840 rank2+ eg-fewpts [1,3] 1
 6239/9672 rank1-nogen eg-fewpts [2,2] 1
@@ -1242,7 +1209,6 @@
 6257/3960 rank1-nogen eg-fewpts [1,3] 1
 6263/4200 rank1-nogen eg-fewpts [2,2] 1
 6263/5160 rank1-nogen eg-fewpts [2,2] 1
-6263/5976 rank1-nogen eg-rank3+ [3,3] 3
 6263/6000 rank1-nogen eg-fewpts [1,3] 1
 6287/2520 rank1-nogen eg-fewpts [2,2] 1
 6287/4200 rank1-nogen eg-fewpts [2,2] 1
@@ -1251,7 +1217,7 @@
 6301/9840 rank1-nogen eg-fewpts [2,2] 1
 631/6720 rank1-nogen eg-fewpts [2,2] 1
 6311/3960 rank1-nogen eg-fewpts [2,2] 1
-6311/7080 rank2+ eg-rank3+ [4,4] 4
+6311/7080 rank2+ eg-coset-open [4,4] 4
 6311/9480 rank1-nogen eg-fewpts [2,2] 1
 6319/9288 rank1-nogen eg-fewpts [2,2] 1
 6323/9120 rank1-nogen eg-fewpts [2,2] 1
@@ -1289,13 +1255,10 @@
 6473/3720 rank2+ eg-fewpts [1,3] 1
 6481/3240 rank1-nogen eg-fewpts [1,3] 1
 6481/360 rank2+ eg-fewpts [3,3] 2
-6481/4320 rank1-nogen eg-rank3+ [3,3] 3
 65/5064 rank1-nogen eg-fewpts [2,2] 1
 65/8688 rank1-nogen eg-fewpts [1,3] 1
-6503/8256 rank1-nogen eg-rank3+ [3,3] 3
 6505/7776 rank1-nogen eg-fewpts [2,2] 1
 6511/1680 rank2+ eg-fewpts [2,2] 1
-6511/3360 rank1-nogen eg-rank3+ [3,3] 3
 6511/4128 rank1-nogen eg-fewpts [2,2] 1
 6515/1128 rank1-nogen eg-fewpts [2,2] 1
 6515/2976 rank1-nogen eg-fewpts [1,3] 1
@@ -1305,7 +1268,6 @@
 6547/3000 rank1-nogen eg-fewpts [2,2] 1
 6551/1680 rank1-nogen eg-fewpts [2,2] 1
 6553/5040 rank1-nogen eg-fewpts [2,2] 1
-6559/120 rank1-nogen eg-rank3+ [3,3] 3
 6563/3600 rank1-nogen eg-fewpts [2,2] 1
 6569/3840 rank1-nogen eg-fewpts [3,3] 2
 6569/8088 rank1-nogen eg-fewpts [2,2] 1
@@ -1320,7 +1282,7 @@
 6577/240 rank1-nogen eg-fewpts [1,3] 1
 6595/2592 rank1-nogen eg-fewpts [2,2] 1
 6599/1320 rank1-nogen eg-fewpts [2,2] 1
-6599/8160 rank1-nogen eg-rank3+ [3,3] 3
+6599/8160 rank1-nogen eg-coset-open [3,3] 3
 6605/2808 rank1-nogen eg-fewpts [2,2] 1
 6607/8880 rank1-nogen eg-fewpts [2,2] 1
 6617/360 rank1-nogen eg-fewpts [2,4] 2
@@ -1340,7 +1302,6 @@
 6679/9960 rank1-nogen eg-fewpts [1,3] 1
 6695/8256 rank1-nogen eg-fewpts [2,2] 1
 6703/4200 rank1-nogen eg-fewpts [1,3] 1
-6703/5160 rank1-nogen eg-rank3+ [3,3] 3
 6713/1440 rank1-nogen eg-fewpts [2,4] 1
 6713/480 rank1-nogen eg-fewpts [0,2] 0
 6713/5160 rank1-nogen eg-fewpts [1,3] 1
@@ -1373,7 +1334,6 @@
 6835/9072 rank1-nogen eg-fewpts [2,2] 1
 6839/5520 rank1-nogen eg-fewpts [2,2] 1
 6841/5760 rank1-nogen eg-fewpts [2,2] 1
-6847/6120 rank1-nogen eg-rank3+ [3,3] 3
 685/5784 rank1-nogen eg-fewpts [2,2] 1
 6863/360 rank1-nogen eg-fewpts [2,2] 1
 6865/312 rank1-nogen eg-fewpts [2,2] 1
@@ -1411,7 +1371,6 @@
 6965/4824 rank1-nogen eg-fewpts [2,2] 1
 6965/9096 rank1-nogen eg-fewpts [2,2] 1
 6971/1320 rank1-nogen eg-fewpts [2,2] 1
-6979/4608 rank1-nogen eg-rank3+ [3,3] 3
 6983/1680 rank1-nogen eg-fewpts [2,2] 1
 6983/720 rank1-nogen eg-fewpts [2,2] 1
 6983/8280 rank1-nogen eg-fewpts [2,2] 1
@@ -1450,7 +1409,7 @@
 7115/5112 rank1-nogen eg-fewpts [2,2] 1
 7121/408 rank1-nogen eg-fewpts [2,2] 1
 7121/5520 rank2+ eg-fewpts [2,2] 1
-7127/1800 rank1-nogen eg-rank3+ [3,3] 3
+7127/1800 rank1-nogen eg-coset-open [3,3] 3
 7127/5040 rank1-nogen eg-fewpts [1,3] 1
 7127/9696 rank2+ eg-fewpts [2,2] 1
 7129/1560 rank1-nogen eg-fewpts [2,2] 1
@@ -1518,7 +1477,6 @@
 7405/1272 rank1-nogen eg-fewpts [1,3] 1
 7417/1200 rank1-nogen eg-fewpts [2,2] 1
 7417/2616 rank1-nogen eg-fewpts [2,4] 1
-7417/8784 rank1-nogen eg-rank3+ [3,3] 3
 7417/9216 rank2+ eg-fewpts [2,2] 1
 7427/96 rank1-nogen eg-fewpts [2,2] 1
 743/3960 rank1-nogen eg-fewpts [2,2] 1
@@ -1584,7 +1542,6 @@
 7595/3144 rank1-nogen eg-fewpts [2,2] 1
 7595/3648 rank1-nogen eg-fewpts [2,2] 1
 7603/840 rank1-nogen eg-fewpts [2,2] 1
-7607/4440 rank1-nogen eg-rank3+ [3,3] 3
 7607/480 rank1-nogen eg-fewpts [2,2] 1
 7607/6480 rank2+ eg-fewpts [2,2] 1
 761/7080 rank1-nogen eg-fewpts [2,2] 1
@@ -1601,7 +1558,6 @@
 7669/120 rank2+ eg-fewpts [2,2] 1
 7673/3600 rank2+ eg-fewpts [2,2] 1
 7679/600 rank1-nogen eg-fewpts [2,2] 1
-7681/3312 rank2+ eg-rank3+ [3,3] 3
 7681/8520 rank1-nogen eg-fewpts [2,2] 1
 7687/3360 rank1-nogen eg-fewpts [2,2] 1
 769/5712 rank2+ eg-fewpts [3,3] 2
@@ -1617,7 +1573,6 @@
 7727/4704 rank1-nogen eg-fewpts [2,2] 1
 7727/4800 rank1-nogen eg-fewpts [2,2] 1
 7727/7920 rank1-nogen eg-fewpts [2,2] 1
-7741/4560 rank2+ eg-rank3+ [3,3] 3
 7745/4128 rank1-nogen eg-fewpts [1,3] 1
 7745/624 rank1-nogen eg-fewpts [2,2] 1
 7745/9408 rank1-nogen eg-fewpts [3,3] 2
@@ -1699,14 +1654,12 @@
 8065/8064 rank1-nogen eg-fewpts [2,2] 1
 8065/9384 rank1-nogen eg-fewpts [2,2] 1
 8071/192 rank1-nogen eg-fewpts [2,2] 1
-8071/9720 rank1-nogen eg-rank3+ [3,3] 3
 8081/9840 rank1-nogen eg-fewpts [2,2] 1
 8087/4560 rank1-nogen eg-fewpts [1,3] 1
 8087/8040 rank1-nogen eg-fewpts [3,3] 2
 8089/2400 rank1-nogen eg-fewpts [2,4] 2
 8089/2880 rank1-nogen eg-fewpts [2,2] 1
 8089/6840 rank2+ eg-fewpts [2,2] 1
-8089/7200 rank1-nogen eg-rank3+ [4,4] 4
 809/5520 rank1-nogen eg-fewpts [2,2] 1
 8093/336 rank1-nogen eg-fewpts [2,2] 1
 8105/9024 rank1-nogen eg-fewpts [2,2] 1
@@ -1745,7 +1698,6 @@
 8215/96 rank1-nogen eg-fewpts [2,2] 1
 8225/216 rank2+ eg-fewpts [2,2] 1
 8225/5832 rank1-nogen eg-fewpts [1,3] 1
-8225/8664 rank1-nogen eg-rank3+ [3,3] 3
 823/9840 rank1-nogen eg-fewpts [2,2] 1
 8231/3840 rank1-nogen eg-fewpts [2,2] 1
 8231/3912 rank1-nogen eg-fewpts [2,2] 1
@@ -1756,15 +1708,12 @@
 8255/8184 rank1-nogen eg-fewpts [2,2] 1
 8257/864 rank1-nogen eg-fewpts [2,2] 1
 8263/2040 rank1-nogen eg-fewpts [1,3] 1
-8263/7320 rank1-nogen eg-rank3+ [3,3] 3
 8281/8712 rank1-nogen eg-fewpts [2,2] 1
 8297/456 rank1-nogen eg-fewpts [2,2] 1
 8297/840 rank2+ eg-fewpts [2,2] 1
 8311/120 rank1-nogen eg-fewpts [2,2] 1
 8311/3672 rank2+ eg-fewpts [2,4] 2
-8317/2016 rank1-nogen eg-rank3+ [3,3] 3
 8317/5760 rank1-nogen eg-fewpts [2,2] 1
-8329/3600 rank1-nogen eg-rank3+ [3,3] 3
 8329/5208 rank1-nogen eg-fewpts [2,2] 1
 8329/960 rank1-nogen eg-fewpts [1,3] 1
 833/7080 rank1-nogen eg-fewpts [2,2] 1
@@ -1790,7 +1739,6 @@
 8425/5256 rank1-nogen eg-fewpts [1,3] 1
 8425/6648 rank1-nogen eg-fewpts [2,2] 1
 8431/4320 rank2+ eg-fewpts [2,2] 1
-8441/3000 rank2+ eg-rank3+ [3,3] 3
 8441/5832 rank1-nogen eg-fewpts [2,2] 1
 8441/960 rank1-nogen eg-fewpts [2,2] 1
 8443/480 rank1-nogen eg-fewpts [2,2] 1
@@ -1803,7 +1751,6 @@
 8467/600 rank1-nogen eg-fewpts [2,2] 1
 8485/936 rank1-nogen eg-fewpts [2,2] 1
 8513/5760 rank1-nogen eg-fewpts [2,2] 1
-8513/7680 rank1-nogen eg-rank3+ [3,3] 3
 8527/2520 rank1-nogen eg-fewpts [2,2] 1
 8527/6960 rank1-nogen eg-fewpts [2,2] 1
 853/4344 rank2+ eg-fewpts [2,2] 1
@@ -1854,7 +1801,6 @@
 8669/5880 rank2+ eg-fewpts [2,2] 1
 8677/3600 rank2+ eg-fewpts [2,2] 1
 8681/5640 rank2+ eg-fewpts [1,3] 0
-8681/8712 rank1-nogen eg-rank3+ [3,3] 3
 8689/5640 rank2+ eg-fewpts [2,2] 1
 8689/9072 rank1-nogen eg-fewpts [2,2] 1
 8689/9528 rank2+ eg-fewpts [2,2] 1
@@ -1904,7 +1850,6 @@
 8885/6576 rank1-nogen eg-fewpts [2,2] 1
 8885/6816 rank1-nogen eg-fewpts [2,2] 1
 8887/2640 rank1-nogen eg-fewpts [2,2] 1
-8887/6000 rank1-nogen eg-sieve-open [2,2] 2
 8887/9480 rank1-nogen eg-fewpts [2,2] 1
 889/1128 rank2+ eg-fewpts [2,2] 1
 889/7440 rank1-nogen eg-fewpts [1,3] 0
@@ -1935,7 +1880,6 @@
 8993/6480 rank1-nogen eg-fewpts [2,2] 1
 8993/9264 rank2+ eg-fewpts [2,2] 1
 8999/5640 rank1-nogen eg-fewpts [2,2] 1
-8999/8160 rank2+ eg-sieve-open [2,2] 2
 9007/5136 rank1-nogen eg-fewpts [1,3] 1
 9007/5736 rank1-nogen eg-fewpts [2,2] 1
 9007/7560 rank1-nogen eg-fewpts [1,3] 1
@@ -1951,14 +1895,12 @@
 9041/3240 rank2+ eg-fewpts [2,2] 1
 9041/480 rank1-nogen eg-fewpts [2,2] 1
 9049/240 rank2+ eg-fewpts [3,3] 2
-9049/360 rank2+ eg-rank3+ [3,3] 3
 905/7176 rank1-nogen eg-fewpts [2,2] 1
 905/9168 rank1-nogen eg-fewpts [2,2] 1
 9059/4800 rank1-nogen eg-fewpts [2,2] 1
 9059/5568 rank1-nogen eg-fewpts [2,2] 1
 9067/2520 rank1-nogen eg-fewpts [2,2] 1
 9071/6408 rank1-nogen eg-fewpts [2,2] 1
-9071/960 rank1-nogen eg-rank3+ [4,4] 4
 9079/1920 rank1-nogen eg-fewpts [2,4] 2
 9079/4560 rank1-nogen eg-fewpts [2,2] 1
 9085/4992 rank1-nogen eg-fewpts [2,2] 1
@@ -1992,7 +1934,6 @@
 9197/4800 rank1-nogen eg-fewpts [2,2] 1
 9199/4200 rank1-nogen eg-fewpts [2,2] 1
 9199/4248 rank2+ eg-fewpts [2,2] 1
-9199/48 rank1-nogen eg-rank3+ [3,3] 3
 9199/6360 rank1-nogen eg-fewpts [3,3] 2
 9203/4560 rank1-nogen eg-fewpts [2,2] 1
 9209/168 rank1-nogen eg-fewpts [2,2] 1
@@ -2060,7 +2001,6 @@
 943/5664 rank1-nogen eg-fewpts [2,2] 1
 9431/1200 rank1-nogen eg-fewpts [2,2] 1
 9431/4680 rank1-nogen eg-fewpts [2,2] 1
-9431/8712 rank2+ eg-rank3+ [3,3] 3
 9433/3384 rank1-nogen eg-fewpts [2,2] 1
 9433/6600 rank2+ eg-fewpts [2,2] 1
 9437/24 rank1-nogen eg-fewpts [2,2] 1
@@ -2137,7 +2077,6 @@
 9679/3120 rank1-nogen eg-fewpts [2,4] 1
 9679/6408 rank1-nogen eg-fewpts [2,2] 1
 9679/7920 rank1-nogen eg-fewpts [2,2] 1
-9679/8160 rank1-nogen eg-rank3+ [3,3] 3
 9679/9792 rank1-nogen eg-fewpts [2,2] 1
 9695/1728 rank1-nogen eg-fewpts [2,2] 1
 9695/2544 rank1-nogen eg-fewpts [2,4] 1
@@ -2161,7 +2100,6 @@
 9743/2160 rank1-nogen eg-fewpts [2,2] 1
 9743/7080 rank1-nogen eg-fewpts [1,3] 1
 9743/7320 rank1-nogen eg-fewpts [2,4] 2
-9743/8064 rank1-nogen eg-rank3+ [3,3] 3
 9743/9000 rank1-nogen eg-fewpts [2,2] 1
 9745/3984 rank1-nogen eg-fewpts [2,2] 1
 9745/48 rank1-nogen eg-fewpts [3,3] 2
@@ -2224,7 +2162,6 @@
 9871/4920 rank1-nogen eg-fewpts [2,2] 1
 9883/2280 rank1-nogen eg-fewpts [2,2] 1
 9883/4440 rank2+ eg-fewpts [2,2] 1
-9887/5760 rank1-nogen eg-rank3+ [3,3] 3
 9887/5880 rank1-nogen eg-fewpts [2,2] 1
 9887/6120 rank2+ eg-fewpts [2,2] 1
 9887/7440 rank1-nogen eg-fewpts [2,2] 1
@@ -2255,7 +2192,6 @@
 9985/6144 rank1-nogen eg-fewpts [2,2] 1
 9991/1560 rank1-nogen eg-fewpts [2,2] 1
 9991/4200 rank1-nogen eg-fewpts [2,2] 1
-9991/8232 rank1-nogen eg-rank3+ [3,3] 3
 9995/3192 rank1-nogen eg-fewpts [1,3] 1
 9995/4488 rank1-nogen eg-fewpts [2,2] 1
 9995/5472 rank1-nogen eg-fewpts [1,3] 1
